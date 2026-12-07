@@ -8,7 +8,7 @@ public class CoinSpawner : MonoBehaviour
     public ObjectPool<Coin> coinPool;
 
     public Coin coinPrefab;
-    public float coinsPerMinute;
+    public float coinSpawnTime;
     private float timer;
 
     private void Awake()
@@ -24,15 +24,10 @@ public class CoinSpawner : MonoBehaviour
         );
     }
 
-    void Start()
-    {
-        
-    }
-
     void Update()
     {
         timer += Time.deltaTime;
-        if (timer > 60/coinsPerMinute)
+        if (timer > coinSpawnTime)
         {
             coinPool.Get();
             timer = 0;

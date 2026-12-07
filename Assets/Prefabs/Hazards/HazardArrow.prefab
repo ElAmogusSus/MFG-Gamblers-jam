@@ -95,7 +95,9 @@ GameObject:
   - component: {fileID: 7295566294146019767}
   - component: {fileID: 7292412288664745457}
   - component: {fileID: 7555718058882791023}
+  - component: {fileID: -3348106591125934302}
   - component: {fileID: 1273639109218893436}
+  - component: {fileID: 1755972496451409542}
   m_Layer: 0
   m_Name: HazardArrow
   m_TagString: Hazard
@@ -206,6 +208,33 @@ CircleCollider2D:
   m_Offset: {x: 0, y: -0.075}
   serializedVersion: 2
   m_Radius: 0.15
+--- !u!50 &-3348106591125934302
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5307246786381592271}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!114 &1273639109218893436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,4 +247,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1009c030866530c489297775ab7b7920, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 2
+  damage: 3
+--- !u!114 &1755972496451409542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5307246786381592271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3de681dd5ac19149aeb969028d6768a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 5
+  startZ: 0
+  direction: {x: 0, y: 0, z: 0}
