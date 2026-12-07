@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d250a9b4b7bc1e4b85f898655270d2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hazardPrefab: {fileID: 1273639109218893436, guid: 26f7b90027dee1f469e34aa72638c925, type: 3}
+  hazardPrefab: {fileID: 5307246786381592271, guid: 26f7b90027dee1f469e34aa72638c925, type: 3}
   defaultCapacity: 10
   maximumCapacity: 50
 --- !u!1 &479401164
@@ -492,6 +492,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c78952e980087f4faea04da4de0ad63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  arrowPool: {fileID: 296654643}
+  arrowsToSpawn: 0
+  spawnTime: 0.001
 --- !u!4 &1133240583
 Transform:
   m_ObjectHideFlags: 0

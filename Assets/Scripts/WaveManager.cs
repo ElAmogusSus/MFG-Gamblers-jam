@@ -5,6 +5,7 @@ using UnityEngine;
 public class WaveManager : MonoBehaviour
 {
     public HazardPool arrowPool;
+    public int arrowsToSpawn;
 
     public float spawnTime;
     private float timer;
@@ -19,14 +20,18 @@ public class WaveManager : MonoBehaviour
         timer += Time.deltaTime;
         if (timer > spawnTime)
         {
+            arrowsToSpawn = (int)(timer / spawnTime);
             timer = 0;
-            SpawnArrowEdge();
+            for (int i = 0; i < arrowsToSpawn; i++)
+            {
+                SpawnArrowEdge();
+            }
         }
     }
 
     void SpawnArrowEdge()
     {
-        Hazard arrow = arrowPool.pool.Get();
+        Hazard arrow = arrowPool.pool.Get().GetComponent<Hazard>();
         HGoForwards arrowBehaviour = arrow.GetComponent<HGoForwards>();
         arrowBehaviour.direction = Vector3.zero;
         arrowBehaviour.startZ = 0;
@@ -57,7 +62,7 @@ public class WaveManager : MonoBehaviour
                 direction = new Vector3(1, Random.Range(-steepness, steepness), 0);
                 break;
             case 2:
-                x = bottomX + margin;
+                x = topX + margin;
                 y = Random.Range(bottomY + margin, topY - margin);
                 direction = new Vector3(-1, Random.Range(-steepness, steepness), 0);
                 break;

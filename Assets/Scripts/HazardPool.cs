@@ -5,14 +5,14 @@ using UnityEngine.Pool;
 
 public class HazardPool : MonoBehaviour
 {
-    public ObjectPool<Hazard> pool;
-    public Hazard hazardPrefab;
+    public ObjectPool<GameObject> pool;
+    public GameObject hazardPrefab;
     public int defaultCapacity;
     public int maximumCapacity;
 
     private void Awake()
     {
-        pool = new ObjectPool<Hazard>(
+        pool = new ObjectPool<GameObject>(
             createFunc: CreateItem,
             actionOnGet: OnGet,
             actionOnRelease: OnRelease,
@@ -23,25 +23,25 @@ public class HazardPool : MonoBehaviour
         );
     }
 
-    private Hazard CreateItem()
+    private GameObject CreateItem()
     {
-        Hazard newHazard = Instantiate(hazardPrefab, transform.position, Quaternion.identity);
-        newHazard.parentPool = this;
+        GameObject newHazard = Instantiate(hazardPrefab, transform.position, Quaternion.identity);
+        newHazard.GetComponent<Hazard>().parentPool = this;
         return newHazard;
     }
 
-    private void OnGet(Hazard pooledHazard)
+    private void OnGet(GameObject pooledHazard)
     {
-        pooledHazard.gameObject.SetActive(true);
+        pooledHazard.SetActive(true);
     }
 
-    private void OnRelease(Hazard pooledHazard)
+    private void OnRelease(GameObject pooledHazard)
     {
-        pooledHazard.gameObject.SetActive(false);
+        pooledHazard.SetActive(false);
     }
 
-    private void OnDestroyItem(Hazard pooledHazard)
+    private void OnDestroyItem(GameObject pooledHazard)
     {
-        Destroy(pooledHazard.gameObject);
+        Destroy(pooledHazard);
     }
 }
