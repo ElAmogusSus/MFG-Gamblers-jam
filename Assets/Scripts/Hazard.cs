@@ -10,6 +10,9 @@ public class Hazard : MonoBehaviour
 
     public void Release()
     {
-        parentPool.pool.Release(this.gameObject);
+        if (isActiveAndEnabled)
+        {
+            parentPool.pool.Release(this.gameObject);
+        }
     }
 }

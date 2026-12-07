@@ -494,7 +494,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   arrowPool: {fileID: 296654643}
   arrowsToSpawn: 0
-  spawnTime: 0.1
+  spawnTime: 0.2
 --- !u!4 &1133240583
 Transform:
   m_ObjectHideFlags: 0

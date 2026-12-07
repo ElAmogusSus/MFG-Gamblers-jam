@@ -4,11 +4,12 @@ using UnityEngine;
 
 public class WaveManager : MonoBehaviour
 {
+    public bool spawnArrows;
     public HazardPool arrowPool;
-    public int arrowsToSpawn;
+    private int arrowsToSpawn;
+    public float arrowSpawnTime;
+    private float arrowTimer;
 
-    public float spawnTime;
-    private float timer;
 
     void Start()
     {
@@ -17,11 +18,24 @@ public class WaveManager : MonoBehaviour
 
     void Update()
     {
-        timer += Time.deltaTime;
-        if (timer > spawnTime)
+        UpdateTimers();
+        if (spawnArrows)
         {
-            arrowsToSpawn = (int)(timer / spawnTime);
-            timer = 0;
+            TrySpawnArrow();
+        }
+    }
+
+    void UpdateTimers()
+    {
+        arrowTimer += Time.deltaTime;
+    }
+
+    void TrySpawnArrow()
+    {
+        if (arrowTimer > arrowSpawnTime)
+        {
+            arrowsToSpawn = (int)(arrowTimer / arrowSpawnTime);
+            arrowTimer = 0;
             for (int i = 0; i < arrowsToSpawn; i++)
             {
                 SpawnArrowEdge();
@@ -74,5 +88,6 @@ public class WaveManager : MonoBehaviour
         }
         arrow.transform.position = new Vector3(x, y, 0);
         arrowBehaviour.direction = direction;
+        arrowBehaviour.RestartDirection();
     }
 }

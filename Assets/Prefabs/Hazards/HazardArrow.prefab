@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: -3348106591125934302}
   - component: {fileID: 1755972496451409542}
   - component: {fileID: 4356525168962643114}
+  - component: {fileID: 5974165417251373502}
   m_Layer: 0
   m_Name: HazardArrow
   m_TagString: Hazard
@@ -264,3 +265,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parentPool: {fileID: 0}
   damage: 3
+--- !u!114 &5974165417251373502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5307246786381592271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3966742554061fb4c8e45a3e26501d0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
