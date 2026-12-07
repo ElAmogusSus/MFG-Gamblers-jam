@@ -501,7 +501,7 @@ Transform:
   m_GameObject: {fileID: 1133240581}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.867598, y: -1.5290717, z: -0.12488688}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1037,9 +1037,9 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
-  - {fileID: 1504727737}
   - {fileID: 1279306076}
   - {fileID: 916307573}
   - {fileID: 1115257364}
   - {fileID: 1133240583}
   - {fileID: 1246885895}
+  - {fileID: 1504727737}
