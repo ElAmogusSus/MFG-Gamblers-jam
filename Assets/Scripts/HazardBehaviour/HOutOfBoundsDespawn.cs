@@ -13,7 +13,7 @@ public class HOutOfBoundsDespawn : MonoBehaviour
 
     void Update()
     {
-        float margin = 5;
+        float margin = 1;
         float x = transform.position.x;
         float y = transform.position.y;
 

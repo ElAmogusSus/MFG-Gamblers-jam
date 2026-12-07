@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2343dbf40538ef4599153e1e9b6a541, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoveryAmount: 3
+  recoveryAmount: 5
   pointsWorth: 1
 --- !u!1 &6835800336673982071
 GameObject:
