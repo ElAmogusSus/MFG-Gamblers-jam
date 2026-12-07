@@ -16,7 +16,12 @@ public class HOutOfBoundsDespawn : MonoBehaviour
         float margin = 5;
         float x = transform.position.x;
         float y = transform.position.y;
-        if (x > Screen.width + margin)
+
+        float topX = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).x;
+        float topY = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).y;
+
+
+        if (x > topX + margin)
         {
             hazard.Release();
         }
@@ -24,7 +29,7 @@ public class HOutOfBoundsDespawn : MonoBehaviour
         {
             hazard.Release();
         }
-        if (y > Screen.height + margin)
+        if (y > topY + margin)
         {
             hazard.Release();
         }

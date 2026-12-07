@@ -5,14 +5,14 @@ using UnityEngine.Pool;
 
 public class HazardPool : MonoBehaviour
 {
-    public ObjectPool<Hazard> hazardPool;
+    public ObjectPool<Hazard> pool;
     public Hazard hazardPrefab;
     public int defaultCapacity;
     public int maximumCapacity;
 
     private void Awake()
     {
-        hazardPool = new ObjectPool<Hazard>(
+        pool = new ObjectPool<Hazard>(
             createFunc: CreateItem,
             actionOnGet: OnGet,
             actionOnRelease: OnRelease,

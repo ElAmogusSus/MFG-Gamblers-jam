@@ -4,15 +4,37 @@ using UnityEngine;
 
 public class WaveManager : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public HazardPool arrowPool;
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         
+    }
+
+    void SpawnArrowEdge()
+    {
+        Hazard arrow = arrowPool.pool.Get();
+        int randomEdge = Random.Range(0, 4);
+        float x;
+        float y;
+        switch (randomEdge)
+        {
+            // Top to bottom, left to right
+            case 0:
+                x = Random.Range()
+                break;
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+        }
+        arrow.transform.position = 
     }
 }
