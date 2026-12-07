@@ -19,10 +19,14 @@ public class CursorObject : MonoBehaviour
 
     private RaycastHit2D[] castResults = new RaycastHit2D[50];
 
+    CoinSpawner coinSpawner;
+
     void Start()
     {
         rigidBody2D = GetComponent<Rigidbody2D>();
         Cursor.visible = false;
+
+        coinSpawner = FindObjectOfType<CoinSpawner>();
     }
 
     void Update()
@@ -70,10 +74,13 @@ public class CursorObject : MonoBehaviour
     {
         Vector2 direction = (cursorWorldPosition - lastPosition).normalized;
         float distance = Vector2.Distance(cursorWorldPosition, lastPosition);
-        rigidBody2D.Cast(direction, castResults, distance);
+        int hitCount = rigidBody2D.Cast(direction, castResults, distance);
 
-        foreach (RaycastHit2D hit in castResults)
+        List<Coin> coinsToRelease = new List<Coin>();
+
+        for (int i = 0; i < hitCount; i++)
         {
+            RaycastHit2D hit = castResults[i];
             Collider2D collider = hit.collider;
             if (collider == null)
             {
@@ -82,19 +89,27 @@ public class CursorObject : MonoBehaviour
             if (collider.CompareTag("Coin"))
             {
                 Coin coin = collider.GetComponent<Coin>();
-                GainEnergy(coin.recoveryAmount);
-                Destroy(collider.gameObject);
+                if (coin != null)
+                {
+                    GainEnergy(coin.recoveryAmount);
+                    coinsToRelease.Add(coin);
+                }
             }
             if (collider.CompareTag("Hazard"))
             {
                 if (invincibilityTimer > 0)
                 {
-                    return;
+                    continue;
                 }
                 Hazard hazard = collider.GetComponent<Hazard>();
                 LoseEnergy(hazard.damage);
                 invincibilityTimer = invincibilityTime;
             }
+        }
+
+        foreach (Coin coin in coinsToRelease)
+        {
+            coinSpawner.coinPool.Release(coin);
         }
     }
 
@@ -114,25 +129,4 @@ public class CursorObject : MonoBehaviour
     {
         energy -= amount;
     }
-
-    //private void OnTriggerEnter2D(Collider2D collider)
-    //{
-    //    if (collider.CompareTag("Coin"))
-    //    {
-    //        Coin coin = collider.GetComponent<Coin>();
-    //        GainEnergy(coin.recoveryAmount);
-    //        Destroy(collider.gameObject);
-    //    }
-    //
-    //    if (collider.CompareTag("Hazard"))
-    //    {
-    //        if (invincibilityTimer > 0)
-    //        {
-    //            return;
-    //        }
-    //        Hazard hazard = collider.GetComponent<Hazard>();
-    //        LoseEnergy(hazard.damage);
-    //        invincibilityTimer = invincibilityTime;
-    //    }
-    //}
 }
