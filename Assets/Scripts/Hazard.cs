@@ -13,6 +13,11 @@ public class Hazard : MonoBehaviour
 
     public void Release()
     {
+        if (parentPool == null)
+        {
+            Debug.LogWarning($"Hazard {this} did not have a parent pool. Destroying instead.");
+            Destroy(this.gameObject);
+        }
         if (isActiveAndEnabled)
         {
             parentPool.pool.Release(this.gameObject);

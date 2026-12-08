@@ -1,0 +1,95 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+[RequireComponent (typeof(SpriteRenderer))]
+[RequireComponent (typeof(BoxCollider2D))]
+
+public class HTileExtend : MonoBehaviour
+{
+    public Vector3 origin;
+    public Vector3 direction;
+    public float currentLength;
+
+    SpriteRenderer[] spriteRenderers;
+    BoxCollider2D collider;
+
+    private float maxFillDistance;
+    public float margin = 2;
+
+    public float fillTime;
+    private float fillTimer;
+    public float stayTime;
+    private float stayTimer;
+    public float shrinkTime;
+    private float shrinkTimer;
+
+    private bool swapped;
+
+    private void Start()
+    {
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
+        collider = GetComponent<BoxCollider2D>();
+        maxFillDistance = Vector2.Distance(Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height)), Camera.main.ScreenToWorldPoint(new Vector3(0, 0))) + margin;
+    }
+
+    private void OnEnable()
+    {
+        swapped = false;
+
+        HDTimer timerDespawn = GetComponent<HDTimer>();
+        if (timerDespawn != null)
+        {
+            timerDespawn.time = fillTime + stayTime + shrinkTime;
+        }
+    }
+
+    private void Update()
+    {
+        fillTimer += Time.deltaTime;
+        if (fillTimer <= fillTime)
+        {
+            currentLength = (fillTimer / fillTime) * maxFillDistance;
+            GrowTo(currentLength);
+            return;
+        }
+
+        stayTimer += Time.deltaTime;
+        if (stayTimer <= stayTime)
+        {
+            if (!swapped)
+            {
+                SwapOriginDirection();
+            }
+            return;
+        }
+
+        shrinkTimer += Time.deltaTime;
+        if (shrinkTimer <= shrinkTime)
+        {
+            currentLength = (1.001f - (shrinkTimer / shrinkTime)) * maxFillDistance;
+            GrowTo(currentLength);
+        }
+    }
+
+    void GrowTo(float length)
+    {
+        Vector2 size = spriteRenderers[0].size;
+        foreach (SpriteRenderer spriteRenderer in spriteRenderers)
+        {
+            spriteRenderer.size = new Vector2(length, size.y);
+        }
+        collider.size = new Vector2(length, size.y);
+
+        transform.right = direction.normalized;
+        transform.position = origin + (direction.normalized * (length / 2));
+    }
+
+    void SwapOriginDirection()
+    {
+        swapped = true;
+        origin = origin + (direction.normalized * currentLength);
+        direction = -direction;
+    }
+}
