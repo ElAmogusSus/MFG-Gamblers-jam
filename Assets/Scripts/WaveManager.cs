@@ -22,6 +22,12 @@ public class WaveManager : MonoBehaviour
     public float bombSpawnTime;
     private float bombTimer;
 
+    public bool spawnLasers;
+    public HazardPool laserPool;
+    private int lasersToSpawn;
+    public float laserSpawnTime;
+    private float laserTimer;
+
     void Start()
     {
         topX = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).x;
@@ -41,12 +47,17 @@ public class WaveManager : MonoBehaviour
         {
             TrySpawnBomb();
         }
+        if (spawnLasers)
+        {
+            TrySpawnLaser();
+        }
     }
 
     void UpdateTimers()
     {
         arrowTimer += Time.deltaTime;
         bombTimer += Time.deltaTime;
+        laserTimer += Time.deltaTime;
     }
 
     void TrySpawnArrow()
@@ -70,6 +81,19 @@ public class WaveManager : MonoBehaviour
             for (int i = 0; i < bombsToSpawn; i++)
             {
                 SpawnBombCenter();
+            }
+        }
+    }
+
+    void TrySpawnLaser()
+    {
+        if (laserTimer > laserSpawnTime)
+        {
+            lasersToSpawn = (int)(laserTimer / laserSpawnTime);
+            laserTimer = 0;
+            for (int i = 0; i < bombsToSpawn; i++)
+            {
+                SpawnLaserEdge();
             }
         }
     }
@@ -122,6 +146,47 @@ public class WaveManager : MonoBehaviour
         }
         arrow.transform.position = new Vector3(x, y, 0);
         arrowBehaviour.direction = direction;
-        arrowBehaviour.RestartDirection();
+        arrowBehaviour.RestartDirection(); // OnEnable triggers before randomizing values (i think?) TODO: check that out
+    }
+
+    void SpawnLaserEdge()
+    {
+        Hazard laser = laserPool.pool.Get().GetComponent<Hazard>();
+        HTileExtend laserBehaviour = laser.GetComponent<HTileExtend>();
+        laserBehaviour.direction = Vector3.zero;
+
+        float x = 0;
+        float y = 0;
+
+        Vector3 direction = Vector3.zero;
+        float steepness = 0.5f;
+
+        int randomEdge = Random.Range(0, 4);
+        switch (randomEdge)
+        {
+            // Top to bottom, left to right
+            case 0:
+                x = Random.Range(bottomX + margin, topX - margin);
+                y = topY + margin;
+                direction = new Vector3(Random.Range(-steepness, steepness), -1, 0);
+                break;
+            case 1:
+                x = bottomX - margin;
+                y = Random.Range(bottomY + margin, topY - margin);
+                direction = new Vector3(1, Random.Range(-steepness, steepness), 0);
+                break;
+            case 2:
+                x = topX + margin;
+                y = Random.Range(bottomY + margin, topY - margin);
+                direction = new Vector3(-1, Random.Range(-steepness, steepness), 0);
+                break;
+            case 3:
+                x = Random.Range(bottomX + margin, topX - margin);
+                y = bottomY - margin;
+                direction = new Vector3(Random.Range(-steepness, steepness), 1, 0);
+                break;
+        }
+        laserBehaviour.origin = new Vector3(x, y, 0);
+        laserBehaviour.direction = direction;
     }
 }

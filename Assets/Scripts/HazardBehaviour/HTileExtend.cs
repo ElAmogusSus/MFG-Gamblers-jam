@@ -10,10 +10,10 @@ public class HTileExtend : MonoBehaviour
 {
     public Vector3 origin;
     public Vector3 direction;
-    public float currentLength;
+    private float currentLength;
 
-    SpriteRenderer[] spriteRenderers;
-    BoxCollider2D collider;
+    private SpriteRenderer[] spriteRenderers;
+    private BoxCollider2D collider;
 
     private float maxFillDistance;
     public float margin = 2;
@@ -37,6 +37,10 @@ public class HTileExtend : MonoBehaviour
     private void OnEnable()
     {
         swapped = false;
+
+        fillTimer = 0;
+        stayTimer = 0;
+        shrinkTimer = 0;
 
         HDTimer timerDespawn = GetComponent<HDTimer>();
         if (timerDespawn != null)
