@@ -4,16 +4,30 @@ using UnityEngine;
 
 public class WaveManager : MonoBehaviour
 {
+    float margin = 1.25f;
+    float topX;
+    float topY;
+    float bottomX;
+    float bottomY; 
+
     public bool spawnArrows;
     public HazardPool arrowPool;
     private int arrowsToSpawn;
     public float arrowSpawnTime;
     private float arrowTimer;
 
+    public bool spawnBombs;
+    public HazardPool bombPool;
+    private int bombsToSpawn;
+    public float bombSpawnTime;
+    private float bombTimer;
 
     void Start()
     {
-        
+        topX = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).x;
+        topY = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).y;
+        bottomX = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).x;
+        bottomY = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).y;
     }
 
     void Update()
@@ -23,11 +37,16 @@ public class WaveManager : MonoBehaviour
         {
             TrySpawnArrow();
         }
+        if (spawnBombs)
+        {
+            TrySpawnBomb();
+        }
     }
 
     void UpdateTimers()
     {
         arrowTimer += Time.deltaTime;
+        bombTimer += Time.deltaTime;
     }
 
     void TrySpawnArrow()
@@ -42,6 +61,26 @@ public class WaveManager : MonoBehaviour
             }
         }
     }
+    void TrySpawnBomb()
+    {
+        if (bombTimer > bombSpawnTime)
+        {
+            bombsToSpawn = (int)(bombTimer / bombSpawnTime);
+            bombTimer = 0;
+            for (int i = 0; i < bombsToSpawn; i++)
+            {
+                SpawnBombCenter();
+            }
+        }
+    }
+
+    void SpawnBombCenter()
+    {
+        Hazard bomb = bombPool.pool.Get().GetComponent<Hazard>();
+        HExplosive bombBehaviour = bomb.GetComponent<HExplosive>();
+
+        bomb.transform.position = new Vector3(Random.Range(bottomX + margin, topX - margin), Random.Range(bottomY + margin, topY - margin), 0);
+    }
 
     void SpawnArrowEdge()
     {
@@ -52,14 +91,9 @@ public class WaveManager : MonoBehaviour
 
         float x = 0;
         float y = 0;
+
         Vector3 direction = Vector3.zero;
         float steepness = 0.5f;
-
-        float margin = 1.25f;
-        float topX = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).x;
-        float topY = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).y;
-        float bottomX = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).x;
-        float bottomY = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).y;
 
         int randomEdge = Random.Range(0, 4);
         switch (randomEdge)

@@ -5,10 +5,14 @@ using UnityEngine.Pool;
 
 public class HazardPool : MonoBehaviour
 {
+    public string tag;
     public ObjectPool<GameObject> pool;
     public GameObject hazardPrefab;
     public int defaultCapacity;
     public int maximumCapacity;
+
+    [HideInInspector] public Color hazardRed = new Color(0xEC, 0x23, 0x23);
+    [HideInInspector] public Color hazardPink = new Color(0xFF, 0x8A, 0x8A);
 
     private void Awake()
     {

@@ -14,6 +14,10 @@ public class HGoForwards : MonoBehaviour
     void Start()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+
+    private void OnEnable()
+    {
         RestartDirection();
     }
 

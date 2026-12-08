@@ -5,7 +5,7 @@ using UnityEngine.Pool;
 
 public class Hazard : MonoBehaviour
 {
-    public HazardPool parentPool;
+    [HideInInspector] public HazardPool parentPool;
     public float damage;
 
     public void Release()

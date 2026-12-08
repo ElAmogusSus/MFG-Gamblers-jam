@@ -166,9 +166,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d250a9b4b7bc1e4b85f898655270d2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tag: arrow
   hazardPrefab: {fileID: 5307246786381592271, guid: 26f7b90027dee1f469e34aa72638c925, type: 3}
   defaultCapacity: 10
   maximumCapacity: 50
+  hazardRed: {r: 236, g: 35, b: 35, a: 1}
+  hazardPink: {r: 255, g: 138, b: 138, a: 1}
+--- !u!1 &473240481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 473240482}
+  - component: {fileID: 473240483}
+  m_Layer: 0
+  m_Name: BombPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &473240482
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473240481}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1246885895}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &473240483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473240481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d250a9b4b7bc1e4b85f898655270d2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tag: bomb
+  hazardPrefab: {fileID: 2102649717316526266, guid: ed0e8fac17e78db4dbf311b017874c15, type: 3}
+  defaultCapacity: 10
+  maximumCapacity: 50
+  hazardRed: {r: 236, g: 35, b: 35, a: 1}
+  hazardPink: {r: 255, g: 138, b: 138, a: 1}
 --- !u!1 &479401164
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,6 +470,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1036274075
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1036274076}
+  - component: {fileID: 1036274077}
+  m_Layer: 0
+  m_Name: ExplosionPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1036274076
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1036274075}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1246885895}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1036274077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1036274075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d250a9b4b7bc1e4b85f898655270d2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tag: explosion
+  hazardPrefab: {fileID: 6543328651741608736, guid: 44d2f7a18f81dd54f8fe33e70a287b8c, type: 3}
+  defaultCapacity: 10
+  maximumCapacity: 50
+  hazardRed: {r: 236, g: 35, b: 35, a: 1}
+  hazardPink: {r: 255, g: 138, b: 138, a: 1}
 --- !u!1 &1115257363
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,9 +595,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c78952e980087f4faea04da4de0ad63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  spawnArrows: 1
   arrowPool: {fileID: 296654643}
-  arrowsToSpawn: 0
-  spawnTime: 0.2
+  arrowSpawnTime: 0.25
+  spawnBombs: 1
+  bombPool: {fileID: 473240483}
+  bombSpawnTime: 0.35
 --- !u!4 &1133240583
 Transform:
   m_ObjectHideFlags: 0
@@ -540,6 +646,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 296654642}
+  - {fileID: 473240482}
+  - {fileID: 1036274076}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1279306072
