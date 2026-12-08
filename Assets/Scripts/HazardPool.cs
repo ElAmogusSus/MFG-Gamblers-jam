@@ -11,9 +11,6 @@ public class HazardPool : MonoBehaviour
     public int defaultCapacity;
     public int maximumCapacity;
 
-    [HideInInspector] public Color hazardRed = new Color(0xEC, 0x23, 0x23);
-    [HideInInspector] public Color hazardPink = new Color(0xFF, 0x8A, 0x8A);
-
     private void Awake()
     {
         pool = new ObjectPool<GameObject>(

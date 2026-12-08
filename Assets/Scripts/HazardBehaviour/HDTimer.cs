@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HTimerDespawn : MonoBehaviour
+public class HDTimer : MonoBehaviour
 {
     Hazard hazard;
 

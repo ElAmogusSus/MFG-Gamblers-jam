@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3672042951297050906}
   - component: {fileID: 3042025225012147340}
   m_Layer: 0
-  m_Name: ExplosionBG
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -176,7 +176,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 4caf0e9f4cce79e40ba964123ceb9373, type: 3}
-  m_Color: {r: 0.92549026, g: 0.13725491, b: 0.13725491, a: 1}
+  m_Color: {r: 0.9254902, g: 0.13725491, b: 0.13725491, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

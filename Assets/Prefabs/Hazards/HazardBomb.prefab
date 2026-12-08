@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7497710206083425790}
   - component: {fileID: 2843794508758618199}
   - component: {fileID: 7346114146957818160}
+  - component: {fileID: -4428511718769222307}
   m_Layer: 0
   m_Name: HazardBomb
   m_TagString: Hazard
@@ -77,7 +78,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_Sprite: {fileID: 541131112, guid: d71c6496d2e2c7348b74d32597e01b69, type: 3}
-  m_Color: {r: 0.92549026, g: 0.13725491, b: 0.13725491, a: 1}
+  m_Color: {r: 0.9254902, g: 0.13725491, b: 0.13725491, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -115,6 +116,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   explosionPoolTag: explosion
   fuseTime: 2
+--- !u!114 &-4428511718769222307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102649717316526266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1431062d26183754280051dd181aa262, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3318572786266709219
 GameObject:
   m_ObjectHideFlags: 0
