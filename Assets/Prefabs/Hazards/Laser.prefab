@@ -165,7 +165,7 @@ MonoBehaviour:
   margin: 2
   waitTime: 0
   fillTime: 1
-  stayTime: 1
+  stayTime: 0.1
   shrinkTime: 0.5
 --- !u!114 &4158506143869356458
 MonoBehaviour:

@@ -19,6 +19,9 @@ public class CursorObject : MonoBehaviour
 
     private RaycastHit2D[] castResults = new RaycastHit2D[50];
 
+    public GameObject coinParticles;
+    public GameObject hurtParticles;
+
     CoinSpawner coinSpawner;
     Screenshake screenshake;
 
@@ -94,6 +97,7 @@ public class CursorObject : MonoBehaviour
                 if (coin != null)
                 {
                     GainEnergy(coin.recoveryAmount);
+                    Instantiate(coinParticles, coin.gameObject.transform.position, Quaternion.identity);
                     coinsToRelease.Add(coin);
                 }
             }
@@ -106,6 +110,7 @@ public class CursorObject : MonoBehaviour
                 Hazard hazard = collider.GetComponent<Hazard>();
                 LoseEnergy(hazard.damage);
                 screenshake.Shake();
+                Instantiate(hurtParticles, transform.position, Quaternion.identity);
                 invincibilityTimer = invincibilityTime;
             }
         }

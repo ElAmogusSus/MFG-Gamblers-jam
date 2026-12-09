@@ -733,16 +733,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c78952e980087f4faea04da4de0ad63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnArrows: 0
+  spawnArrows: 1
   arrowPool: {fileID: 296654643}
   arrowSpawnTime: 0.25
-  spawnBombs: 0
+  spawnBombs: 1
   bombPool: {fileID: 473240483}
   bombSpawnTime: 0.35
   spawnLasers: 1
   laserPool: {fileID: 600141373}
   wLaserPool: {fileID: 1124897359}
-  laserSpawnTime: 0.35
+  laserSpawnTime: 0.7
 --- !u!4 &1133240583
 Transform:
   m_ObjectHideFlags: 0
@@ -1023,6 +1023,8 @@ MonoBehaviour:
   energyConsumptionRate: 1
   invincibilityTime: 3
   invincibilityTimer: 0
+  coinParticles: {fileID: 7093142954709837507, guid: 418f0773983aa4542a085785603b8ada, type: 3}
+  hurtParticles: {fileID: 7133753284548496885, guid: 3701d22246a1e4b42a93a12f3afd48fd, type: 3}
 --- !u!4 &1504727737
 Transform:
   m_ObjectHideFlags: 0
