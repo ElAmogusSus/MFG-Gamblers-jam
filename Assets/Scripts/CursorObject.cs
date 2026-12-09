@@ -23,7 +23,8 @@ public class CursorObject : MonoBehaviour
     public GameObject hurtParticles;
 
     CoinSpawner coinSpawner;
-    Screenshake screenshake;
+    Shaker screenshake;
+    public Shaker energyBar;
 
     void Start()
     {
@@ -31,7 +32,7 @@ public class CursorObject : MonoBehaviour
         Cursor.visible = false;
 
         coinSpawner = FindObjectOfType<CoinSpawner>();
-        screenshake = FindObjectOfType<Screenshake>();
+        screenshake = Camera.main.GetComponent<Shaker>();
     }
 
     void Update()
@@ -98,6 +99,7 @@ public class CursorObject : MonoBehaviour
                 {
                     GainEnergy(coin.recoveryAmount);
                     Instantiate(coinParticles, coin.gameObject.transform.position, Quaternion.identity);
+                    energyBar.Shake();
                     coinsToRelease.Add(coin);
                 }
             }

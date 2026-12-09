@@ -408,44 +408,45 @@ MonoBehaviour:
   m_GameObject: {fileID: 519420028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62c70826dbfef39478f55ce0e5ed0d1f, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ed8db700851d2d4580e89444cbf4b60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   start: 0
+  isUI: 0
   curve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.29625604
-      inSlope: 1.1858362
-      outSlope: 1.1858362
+      value: 0.5844803
+      inSlope: -0.086059034
+      outSlope: -0.086059034
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.1198865
+      outWeight: 0.5230056
     - serializedVersion: 3
-      time: 0.401373
-      value: 0.29388425
-      inSlope: -1.1753958
-      outSlope: -1.1753958
+      time: 0.57773864
+      value: 0.23278135
+      inSlope: -1.3812612
+      outSlope: -1.3812612
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.11991601
-      outWeight: 0.05038576
+      inWeight: 0.23159656
+      outWeight: 0.1542348
     - serializedVersion: 3
-      time: 1
-      value: 0.00011436641
-      inSlope: -0.2946756
-      outSlope: -0.2946756
+      time: 0.99723375
+      value: 0.0009408891
+      inSlope: 0.051931188
+      outSlope: 0.051931188
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.12014594
+      inWeight: 0.35347304
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  duration: 0.15
+  duration: 0.25
 --- !u!1 &600141371
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,6 +909,7 @@ GameObject:
   - component: {fileID: 1281102534}
   - component: {fileID: 1281102533}
   - component: {fileID: 1281102535}
+  - component: {fileID: 1281102536}
   m_Layer: 5
   m_Name: EnergyBar
   m_TagString: Untagged
@@ -987,6 +989,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
+--- !u!114 &1281102536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281102530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ed8db700851d2d4580e89444cbf4b60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  start: 0
+  isUI: 1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.3223648
+      inSlope: -0.086059034
+      outSlope: -0.086059034
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.5230056
+    - serializedVersion: 3
+      time: 0.57773864
+      value: 0.10723069
+      inSlope: -1.3812612
+      outSlope: -1.3812612
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.23159656
+      outWeight: 0.1542348
+    - serializedVersion: 3
+      time: 0.99723375
+      value: 0.0009408891
+      inSlope: 0.051931188
+      outSlope: 0.051931188
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.35347304
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  duration: 0.25
 --- !u!1 &1504727735
 GameObject:
   m_ObjectHideFlags: 0
@@ -1025,6 +1075,7 @@ MonoBehaviour:
   invincibilityTimer: 0
   coinParticles: {fileID: 7093142954709837507, guid: 418f0773983aa4542a085785603b8ada, type: 3}
   hurtParticles: {fileID: 7133753284548496885, guid: 3701d22246a1e4b42a93a12f3afd48fd, type: 3}
+  energyBar: {fileID: 1281102536}
 --- !u!4 &1504727737
 Transform:
   m_ObjectHideFlags: 0
