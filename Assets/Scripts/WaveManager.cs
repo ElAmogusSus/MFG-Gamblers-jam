@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class WaveManager : MonoBehaviour
 {
@@ -24,6 +25,7 @@ public class WaveManager : MonoBehaviour
 
     public bool spawnLasers;
     public HazardPool laserPool;
+    public HazardPool wLaserPool;
     private int lasersToSpawn;
     public float laserSpawnTime;
     private float laserTimer;
@@ -55,9 +57,9 @@ public class WaveManager : MonoBehaviour
 
     void UpdateTimers()
     {
-        arrowTimer += Time.deltaTime;
-        bombTimer += Time.deltaTime;
-        laserTimer += Time.deltaTime;
+        if (spawnArrows) arrowTimer += Time.deltaTime; else arrowTimer = 0;
+        if (spawnBombs) bombTimer += Time.deltaTime; else bombTimer = 0;
+        if (spawnLasers) laserTimer += Time.deltaTime; else laserTimer = 0;
     }
 
     void TrySpawnArrow()
@@ -91,7 +93,7 @@ public class WaveManager : MonoBehaviour
         {
             lasersToSpawn = (int)(laserTimer / laserSpawnTime);
             laserTimer = 0;
-            for (int i = 0; i < bombsToSpawn; i++)
+            for (int i = 0; i < lasersToSpawn; i++)
             {
                 SpawnLaserEdge();
             }
@@ -152,8 +154,12 @@ public class WaveManager : MonoBehaviour
     void SpawnLaserEdge()
     {
         Hazard laser = laserPool.pool.Get().GetComponent<Hazard>();
+
+        HTileExtend warner = wLaserPool.pool.Get().GetComponent<HTileExtend>();
         HTileExtend laserBehaviour = laser.GetComponent<HTileExtend>();
+
         laserBehaviour.direction = Vector3.zero;
+        warner.direction = Vector3.zero;
 
         float x = 0;
         float y = 0;
@@ -186,7 +192,13 @@ public class WaveManager : MonoBehaviour
                 direction = new Vector3(Random.Range(-steepness, steepness), 1, 0);
                 break;
         }
-        laserBehaviour.origin = new Vector3(x, y, 0);
+        Vector3 randomizedPoint = new Vector3(x, y, 0);
+
+        laserBehaviour.origin = randomizedPoint;
+        warner.origin = randomizedPoint;
         laserBehaviour.direction = direction;
+        warner.direction = direction;
+
+        laserBehaviour.waitTime = warner.stayTime;
     }
 }

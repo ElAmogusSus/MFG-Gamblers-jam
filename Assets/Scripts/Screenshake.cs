@@ -25,7 +25,6 @@ public class Screenshake : MonoBehaviour
     private IEnumerator Shaking()
     {
         Vector3 startPosition = transform.position;
-        Debug.Log($"Start position: {startPosition}");
         float elapsedTime = 0;
 
         while (elapsedTime < duration)
@@ -38,6 +37,5 @@ public class Screenshake : MonoBehaviour
         }
 
         transform.position = startPosition;
-        Debug.Log($"Start position: {startPosition}");
     }
 }

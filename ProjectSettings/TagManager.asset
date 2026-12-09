@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Coin
   - Hazard
+  - Warner
   layers:
   - Default
   - TransparentFX
