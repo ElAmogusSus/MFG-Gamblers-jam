@@ -20,6 +20,7 @@ public class CursorObject : MonoBehaviour
     private RaycastHit2D[] castResults = new RaycastHit2D[50];
 
     CoinSpawner coinSpawner;
+    Screenshake screenshake;
 
     void Start()
     {
@@ -27,6 +28,7 @@ public class CursorObject : MonoBehaviour
         Cursor.visible = false;
 
         coinSpawner = FindObjectOfType<CoinSpawner>();
+        screenshake = FindObjectOfType<Screenshake>();
     }
 
     void Update()
@@ -103,6 +105,7 @@ public class CursorObject : MonoBehaviour
                 }
                 Hazard hazard = collider.GetComponent<Hazard>();
                 LoseEnergy(hazard.damage);
+                screenshake.Shake();
                 invincibilityTimer = invincibilityTime;
             }
         }
