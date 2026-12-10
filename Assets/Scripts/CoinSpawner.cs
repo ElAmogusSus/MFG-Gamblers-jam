@@ -29,7 +29,7 @@ public class CoinSpawner : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
-        if (coinCount < maxCoinsAtOnce)
+        if (coinCount == maxCoinsAtOnce)
         {
             timer = 0;
         }

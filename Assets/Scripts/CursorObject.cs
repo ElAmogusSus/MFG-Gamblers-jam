@@ -35,6 +35,7 @@ public class CursorObject : MonoBehaviour
 
         coinSpawner = FindObjectOfType<CoinSpawner>();
         screenshake = Camera.main.GetComponent<Shaker>();
+        invincibilityTimer = invincibilityTime;
     }
 
     void Update()
