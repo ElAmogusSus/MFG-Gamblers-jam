@@ -10,6 +10,8 @@ public class CoinSpawner : MonoBehaviour
     public Coin coinPrefab;
     public float coinSpawnTime;
     private float timer;
+    public int maxCoinsAtOnce;
+    private float coinCount;
 
     private void Awake()
     {
@@ -27,10 +29,15 @@ public class CoinSpawner : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
+        if (coinCount < maxCoinsAtOnce)
+        {
+            timer = 0;
+        }
         if (timer > coinSpawnTime)
         {
             coinPool.Get();
             timer = 0;
+            coinCount++;
         }
     }
 
@@ -50,6 +57,7 @@ public class CoinSpawner : MonoBehaviour
     private void OnRelease(Coin pooledCoin)
     {
         pooledCoin.gameObject.SetActive(false);
+        coinCount--;
     }
 
     private void OnDestroyItem(Coin pooledCoin)

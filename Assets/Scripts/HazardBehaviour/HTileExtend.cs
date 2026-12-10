@@ -33,12 +33,10 @@ public class HTileExtend : MonoBehaviour
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
         collider = GetComponent<BoxCollider2D>();
         maxFillDistance = Vector2.Distance(Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height)), Camera.main.ScreenToWorldPoint(new Vector3(0, 0)))*2 + margin;
-        Debug.Log(maxFillDistance);
     }
 
     private void OnEnable()
     {
-        transform.position = new Vector3(1000, 1000, 1000);
         swapped = false;
 
         waitTimer = 0;

@@ -9,9 +9,10 @@ public class CursorObject : MonoBehaviour
     public float energyConsumptionRate;
 
     public float invincibilityTime;
-    public float invincibilityTimer;
+    private float invincibilityTimer;
 
     Rigidbody2D rigidBody2D;
+    SpriteRenderer spriteRenderer;
 
     private Vector3 cursorPosition;
     private Vector3 cursorWorldPosition;
@@ -29,6 +30,7 @@ public class CursorObject : MonoBehaviour
     void Start()
     {
         rigidBody2D = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         Cursor.visible = false;
 
         coinSpawner = FindObjectOfType<CoinSpawner>();
@@ -58,8 +60,15 @@ public class CursorObject : MonoBehaviour
 
     public void UpdateInvincibility()
     {
-        invincibilityTimer -= Time.deltaTime;
-
+        invincibilityTimer += Time.deltaTime;
+        if (invincibilityTimer <= invincibilityTime)
+        {
+            spriteRenderer.color = Color.Lerp(Color.white, Color.black, Mathf.Abs(Mathf.Sin(7*invincibilityTimer))/2);
+        }
+        else
+        {
+            spriteRenderer.color = Color.white;
+        }
     }
 
     public void UpdatePosition()
@@ -105,7 +114,7 @@ public class CursorObject : MonoBehaviour
             }
             if (collider.CompareTag("Hazard"))
             {
-                if (invincibilityTimer > 0)
+                if (invincibilityTimer <= invincibilityTime)
                 {
                     continue;
                 }
@@ -113,7 +122,7 @@ public class CursorObject : MonoBehaviour
                 LoseEnergy(hazard.damage);
                 screenshake.Shake();
                 Instantiate(hurtParticles, transform.position, Quaternion.identity);
-                invincibilityTimer = invincibilityTime;
+                invincibilityTimer = 0;
             }
         }
 

@@ -23,4 +23,9 @@ public class Hazard : MonoBehaviour
             parentPool.pool.Release(this.gameObject);
         }
     }
+
+    private void OnEnable()
+    {
+        transform.position = new Vector3(1000, 1000, 1000);
+    }
 }

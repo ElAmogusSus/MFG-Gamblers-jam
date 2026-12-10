@@ -8,6 +8,21 @@ public class Shaker : MonoBehaviour
     public bool isUI;
     public AnimationCurve curve;
     public float duration;
+    Vector3 startPosition;
+    RectTransform rectTransform;
+
+    private void Start()
+    {
+        if (isUI)
+        {
+            rectTransform = GetComponent<RectTransform>();
+            startPosition = Camera.main.ScreenToWorldPoint(rectTransform.anchoredPosition);
+        }
+        else
+        {
+            startPosition = transform.position;
+        }
+    }
 
     void Update()
     {
@@ -32,9 +47,7 @@ public class Shaker : MonoBehaviour
 
     private IEnumerator Shaking()
     {
-        Vector3 startPosition = transform.position;
         float elapsedTime = 0;
-
         while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
@@ -48,9 +61,6 @@ public class Shaker : MonoBehaviour
     }
     private IEnumerator UIShaking()
     {
-        RectTransform rectTransform = GetComponent<RectTransform>();
-        Vector3 startPosition = Camera.main.ScreenToWorldPoint(rectTransform.anchoredPosition);
-
         float elapsedTime = 0;
         while (elapsedTime < duration)
         {
