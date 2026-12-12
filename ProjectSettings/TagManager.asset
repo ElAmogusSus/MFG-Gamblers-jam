@@ -7,6 +7,7 @@ TagManager:
   - Coin
   - Hazard
   - Warner
+  - Startup
   layers:
   - Default
   - TransparentFX
