@@ -27,7 +27,7 @@ public class HVFlicker : MonoBehaviour
         {
             flickTimer = 0;
             Flick(background);
-            SFXManager.instance.Play(optionalOnFlickSFX);
+            SFXManager.instance.Play(optionalOnFlickSFX, 0.4f);
         }
     }
 

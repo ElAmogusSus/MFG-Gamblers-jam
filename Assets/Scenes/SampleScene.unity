@@ -998,13 +998,10 @@ MonoBehaviour:
   currentWave: 0
   arrowSpawn: {fileID: 8300000, guid: 37369f7cb05cb0b40b3ec761dd3866d9, type: 3}
   laserSpawn: {fileID: 8300000, guid: 1d9f03446312ad64da888435d1eb69c5, type: 3}
-  spawnArrows: 0
   arrowPool: {fileID: 296654643}
   arrowSpawnTime: 0
-  spawnBombs: 0
   bombPool: {fileID: 473240483}
   bombSpawnTime: 0
-  spawnLasers: 0
   laserPool: {fileID: 600141373}
   wLaserPool: {fileID: 1124897359}
   laserSpawnTime: 0
@@ -1037,54 +1034,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waves:
   - waveLengthSeconds: 10
-    spawnArrows: 1
     arrowSpawnTime: 0.55
-    spawnBombs: 0
     bombSpawnTime: 0
-    spawnLasers: 0
     laserSpawnTime: 0
   - waveLengthSeconds: 20
-    spawnArrows: 1
     arrowSpawnTime: 0.4
-    spawnBombs: 1
     bombSpawnTime: 1
-    spawnLasers: 0
     laserSpawnTime: 0
   - waveLengthSeconds: 20
-    spawnArrows: 1
     arrowSpawnTime: 0.2
-    spawnBombs: 1
     bombSpawnTime: 0.5
-    spawnLasers: 0
     laserSpawnTime: 0
   - waveLengthSeconds: 20
-    spawnArrows: 0
     arrowSpawnTime: 0
-    spawnBombs: 1
     bombSpawnTime: 0.15
-    spawnLasers: 0
     laserSpawnTime: 0
   - waveLengthSeconds: 15
-    spawnArrows: 1
     arrowSpawnTime: 0.25
-    spawnBombs: 1
     bombSpawnTime: 0.15
-    spawnLasers: 0
     laserSpawnTime: 0
   - waveLengthSeconds: 15
-    spawnArrows: 1
     arrowSpawnTime: 0.1
-    spawnBombs: 1
     bombSpawnTime: 0.15
-    spawnLasers: 0
     laserSpawnTime: 0
   - waveLengthSeconds: 3
-    spawnArrows: 0
     arrowSpawnTime: 0.1
-    spawnBombs: 0
     bombSpawnTime: 0.15
-    spawnLasers: 0
     laserSpawnTime: 0
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0.5
+    bombSpawnTime: 0
+    laserSpawnTime: 0
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0.25
+    bombSpawnTime: 0
+    laserSpawnTime: 0
+  - waveLengthSeconds: 7
+    arrowSpawnTime: 0.1
+    bombSpawnTime: 0
+    laserSpawnTime: 0
+  - waveLengthSeconds: 10
+    arrowSpawnTime: 0
+    bombSpawnTime: 0
+    laserSpawnTime: 0.15
+  - waveLengthSeconds: 20
+    arrowSpawnTime: 0.3
+    bombSpawnTime: 0
+    laserSpawnTime: 0.2
+  - waveLengthSeconds: 20
+    arrowSpawnTime: 0
+    bombSpawnTime: 0.25
+    laserSpawnTime: 0.15
+  - waveLengthSeconds: 30
+    arrowSpawnTime: 0.4
+    bombSpawnTime: 0.4
+    laserSpawnTime: 0.15
 --- !u!1 &1139120244
 GameObject:
   m_ObjectHideFlags: 0
@@ -1230,6 +1234,148 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1 &1208347974
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1208347976}
+  - component: {fileID: 1208347975}
+  - component: {fileID: 1208347977}
+  m_Layer: 0
+  m_Name: MusicPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1208347975
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208347974}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: d19785f8c1f2f9140a93fd2291f5d164, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1208347976
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208347974}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.86573607, y: -1.3334095, z: 0.032200944}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1208347977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1208347974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69db9d0904a16034cb3309af5130efda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeIn: 1.5
 --- !u!1 &1246885894
 GameObject:
   m_ObjectHideFlags: 0
@@ -6925,3 +7071,4 @@ SceneRoots:
   - {fileID: 1504727737}
   - {fileID: 1133337805681421768}
   - {fileID: 173016093}
+  - {fileID: 1208347976}

@@ -52,7 +52,7 @@ public class HExplosive : MonoBehaviour
         explosion.transform.position = transform.position;
         explosion.transform.eulerAngles = new Vector3(0, 0, Random.Range(0f, 360f));
         explosion.GetComponent<Hazard>().damage = hazard.damage;
-        SFXManager.instance.Play(explosionSFX, 0.65f);
+        SFXManager.instance.Play(explosionSFX, 0.75f);
         hazard.Release();
     }
 }

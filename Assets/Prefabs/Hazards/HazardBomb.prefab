@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionPoolTag: explosion
-  fuseTime: 2
+  fuseTime: 1
   explosionSFX: {fileID: 8300000, guid: efecdff441fadd04785b16cf359ec49f, type: 3}
 --- !u!114 &-4428511718769222307
 MonoBehaviour:

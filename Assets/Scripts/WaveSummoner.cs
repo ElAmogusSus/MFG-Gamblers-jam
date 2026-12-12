@@ -19,19 +19,16 @@ public class WaveSummoner : MonoBehaviour
     float bottomX;
     float bottomY; 
 
-    public bool spawnArrows;
     public HazardPool arrowPool;
     private int arrowsToSpawn;
     public float arrowSpawnTime;
     private float arrowTimer;
 
-    public bool spawnBombs;
     public HazardPool bombPool;
     private int bombsToSpawn;
     public float bombSpawnTime;
     private float bombTimer;
 
-    public bool spawnLasers;
     public HazardPool laserPool;
     public HazardPool wLaserPool;
     private int lasersToSpawn;
@@ -51,13 +48,10 @@ public class WaveSummoner : MonoBehaviour
 
     public void LoadWaveData(WaveData data)
     {
-        spawnArrows = data.spawnArrows;
         arrowSpawnTime = data.arrowSpawnTime;
 
-        spawnBombs = data.spawnBombs;
         bombSpawnTime = data.bombSpawnTime;
 
-        spawnLasers = data.spawnLasers;
         laserSpawnTime = data.laserSpawnTime;
     }
 
@@ -81,15 +75,15 @@ public class WaveSummoner : MonoBehaviour
     void Update()
     {
         UpdateTimers();
-        if (spawnArrows)
+        if (arrowSpawnTime != 0)
         {
             TrySpawnArrow();
         }
-        if (spawnBombs)
+        if (bombSpawnTime != 0)
         {
             TrySpawnBomb();
         }
-        if (spawnLasers)
+        if (laserSpawnTime !=0)
         {
             TrySpawnLaser();
         }
@@ -97,9 +91,9 @@ public class WaveSummoner : MonoBehaviour
 
     void UpdateTimers()
     {
-        if (spawnArrows) arrowTimer += Time.deltaTime; else arrowTimer = 0;
-        if (spawnBombs) bombTimer += Time.deltaTime; else bombTimer = 0;
-        if (spawnLasers) laserTimer += Time.deltaTime; else laserTimer = 0;
+        if (arrowSpawnTime != 0) arrowTimer += Time.deltaTime; else arrowTimer = 0;
+        if (bombSpawnTime != 0) bombTimer += Time.deltaTime; else bombTimer = 0;
+        if (laserSpawnTime != 0) laserTimer += Time.deltaTime; else laserTimer = 0;
     }
 
     void TrySpawnArrow()
@@ -147,7 +141,7 @@ public class WaveSummoner : MonoBehaviour
         Hazard bomb = bombPool.pool.Get().GetComponent<Hazard>();
         HExplosive bombBehaviour = bomb.GetComponent<HExplosive>();
 
-        bomb.transform.position = new Vector3(Random.Range(bottomX + margin, topX - margin), Random.Range(bottomY + margin, topY - margin), 0);
+        bomb.transform.position = new Vector3(Random.Range(bottomX + margin, topX - margin), Random.Range(bottomY + margin/2, topY - margin/2), 0);
     }
 
     void SpawnArrowEdge()
