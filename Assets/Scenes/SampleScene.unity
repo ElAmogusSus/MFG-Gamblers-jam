@@ -122,6 +122,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &173016092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 173016093}
+  - component: {fileID: 173016094}
+  m_Layer: 0
+  m_Name: SFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &173016093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173016092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &173016094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173016092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33a5daf9ac325ed47845dac6d5284ee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioObject: {fileID: 2505535845785906321, guid: f0444c95a2f4c824f939867aec8e7baf, type: 3}
 --- !u!1 &296654641
 GameObject:
   m_ObjectHideFlags: 0
@@ -951,6 +996,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wavesStarted: 0
   currentWave: 0
+  arrowSpawn: {fileID: 8300000, guid: 37369f7cb05cb0b40b3ec761dd3866d9, type: 3}
+  laserSpawn: {fileID: 8300000, guid: 1d9f03446312ad64da888435d1eb69c5, type: 3}
   spawnArrows: 0
   arrowPool: {fileID: 296654643}
   arrowSpawnTime: 0
@@ -1003,7 +1050,7 @@ MonoBehaviour:
     bombSpawnTime: 1
     spawnLasers: 0
     laserSpawnTime: 0
-  - waveLengthSeconds: 30
+  - waveLengthSeconds: 20
     spawnArrows: 1
     arrowSpawnTime: 0.2
     spawnBombs: 1
@@ -1014,6 +1061,27 @@ MonoBehaviour:
     spawnArrows: 0
     arrowSpawnTime: 0
     spawnBombs: 1
+    bombSpawnTime: 0.15
+    spawnLasers: 0
+    laserSpawnTime: 0
+  - waveLengthSeconds: 15
+    spawnArrows: 1
+    arrowSpawnTime: 0.25
+    spawnBombs: 1
+    bombSpawnTime: 0.15
+    spawnLasers: 0
+    laserSpawnTime: 0
+  - waveLengthSeconds: 15
+    spawnArrows: 1
+    arrowSpawnTime: 0.1
+    spawnBombs: 1
+    bombSpawnTime: 0.15
+    spawnLasers: 0
+    laserSpawnTime: 0
+  - waveLengthSeconds: 3
+    spawnArrows: 0
+    arrowSpawnTime: 0.1
+    spawnBombs: 0
     bombSpawnTime: 0.15
     spawnLasers: 0
     laserSpawnTime: 0
@@ -1509,7 +1577,10 @@ MonoBehaviour:
   invincibilityTime: 2
   coinParticles: {fileID: 7093142954709837507, guid: 418f0773983aa4542a085785603b8ada, type: 3}
   hurtParticles: {fileID: 7133753284548496885, guid: 3701d22246a1e4b42a93a12f3afd48fd, type: 3}
+  batterySquishEffect: {fileID: 5103147542032788010, guid: fa33ff26f8405d04fb468b6a59dd10b8, type: 3}
   energyBar: {fileID: 1281102536}
+  hurt: {fileID: 8300000, guid: 57736fe73252ca949bd54b9299c3a2b1, type: 3}
+  pickupBattery: {fileID: 8300000, guid: b0af8a388526ecc4f963b465323f863e, type: 3}
 --- !u!4 &1504727737
 Transform:
   m_ObjectHideFlags: 0
@@ -6853,3 +6924,4 @@ SceneRoots:
   - {fileID: 1246885895}
   - {fileID: 1504727737}
   - {fileID: 1133337805681421768}
+  - {fileID: 173016093}

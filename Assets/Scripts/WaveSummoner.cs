@@ -10,6 +10,9 @@ public class WaveSummoner : MonoBehaviour
     [HideInInspector] public bool wavesStarted = false;
     [SerializeField] int currentWave = 0;
 
+    public AudioClip arrowSpawn;
+    public AudioClip laserSpawn;
+
     float margin = 1.25f;
     float topX;
     float topY;
@@ -108,6 +111,7 @@ public class WaveSummoner : MonoBehaviour
             for (int i = 0; i < arrowsToSpawn; i++)
             {
                 SpawnArrowEdge();
+                SFXManager.instance.Play(arrowSpawn, 0.25f);
             }
         }
     }
@@ -133,6 +137,7 @@ public class WaveSummoner : MonoBehaviour
             for (int i = 0; i < lasersToSpawn; i++)
             {
                 SpawnLaserEdge();
+                SFXManager.instance.Play(laserSpawn, 0.15f);
             }
         }
     }

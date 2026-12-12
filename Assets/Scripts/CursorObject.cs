@@ -25,8 +25,12 @@ public class CursorObject : MonoBehaviour
 
     WaveSummoner waveSummoner;
     CoinSpawner coinSpawner;
+    public GameObject batterySquishEffect;
     Shaker screenshake;
     public Shaker energyBar;
+
+    public AudioClip hurt;
+    public AudioClip pickupBattery;
 
     void Start()
     {
@@ -113,8 +117,12 @@ public class CursorObject : MonoBehaviour
                 if (coin != null)
                 {
                     GainEnergy(coin.recoveryAmount);
+
                     Instantiate(coinParticles, coin.gameObject.transform.position, Quaternion.identity);
+                    Instantiate(batterySquishEffect, coin.gameObject.transform.position, Quaternion.identity);
                     energyBar.Shake();
+                    SFXManager.instance.Play(pickupBattery, 0.7f);
+
                     coinsToRelease.Add(coin);
                 }
             }
@@ -126,15 +134,22 @@ public class CursorObject : MonoBehaviour
                 }
                 Hazard hazard = collider.GetComponent<Hazard>();
                 LoseEnergy(hazard.damage);
+
                 screenshake.Shake();
                 Instantiate(hurtParticles, transform.position, Quaternion.identity);
+                SFXManager.instance.Play(hurt);
+
                 invincibilityTimer = 0;
             }
             if (collider.CompareTag("Startup"))
             {
                 StartCoroutine(waveSummoner.RunAllWaves());
+
                 Instantiate(coinParticles, collider.gameObject.transform.position, Quaternion.identity);
+                Instantiate(batterySquishEffect, collider.gameObject.transform.position, Quaternion.identity);
                 energyBar.Shake();
+                SFXManager.instance.Play(pickupBattery, 1.2f, 1.5f,0.7f);
+
                 Destroy(collider.gameObject);
             }
         }

@@ -11,6 +11,8 @@ public class HExplosive : MonoBehaviour
     public float fuseTime;
     private float timer;
 
+    public AudioClip explosionSFX;
+
     void Start()
     {
         hazard = GetComponent<Hazard>();
@@ -46,9 +48,11 @@ public class HExplosive : MonoBehaviour
 
     void Explode()
     {
-        GameObject explotion = explosionPool.pool.Get();
-        explotion.transform.position = transform.position;
-        explotion.GetComponent<Hazard>().damage = hazard.damage;
+        GameObject explosion = explosionPool.pool.Get();
+        explosion.transform.position = transform.position;
+        explosion.transform.eulerAngles = new Vector3(0, 0, Random.Range(0f, 360f));
+        explosion.GetComponent<Hazard>().damage = hazard.damage;
+        SFXManager.instance.Play(explosionSFX, 0.65f);
         hazard.Release();
     }
 }

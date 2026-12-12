@@ -10,6 +10,8 @@ public class HVFlicker : MonoBehaviour
     float flickTime = 0.25f;
     float flickTimer;
 
+    public AudioClip optionalOnFlickSFX;
+
     void Start()
     {
         outline = GetComponent<SpriteRenderer>();
@@ -25,6 +27,7 @@ public class HVFlicker : MonoBehaviour
         {
             flickTimer = 0;
             Flick(background);
+            SFXManager.instance.Play(optionalOnFlickSFX);
         }
     }
 
