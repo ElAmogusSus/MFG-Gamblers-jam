@@ -23,6 +23,7 @@ public class CursorObject : MonoBehaviour
     public GameObject coinParticles;
     public GameObject hurtParticles;
 
+    WaveSummoner waveSummoner;
     CoinSpawner coinSpawner;
     Shaker screenshake;
     public Shaker energyBar;
@@ -36,11 +37,15 @@ public class CursorObject : MonoBehaviour
         coinSpawner = FindObjectOfType<CoinSpawner>();
         screenshake = Camera.main.GetComponent<Shaker>();
         invincibilityTimer = invincibilityTime;
+        waveSummoner = FindObjectOfType<WaveSummoner>();
     }
 
     void Update()
     {
-        UpdateEnergy();
+        if (waveSummoner.wavesStarted)
+        {
+            UpdateEnergy();
+        }
         UpdateInvincibility();
     }
 
@@ -124,6 +129,13 @@ public class CursorObject : MonoBehaviour
                 screenshake.Shake();
                 Instantiate(hurtParticles, transform.position, Quaternion.identity);
                 invincibilityTimer = 0;
+            }
+            if (collider.CompareTag("Startup"))
+            {
+                StartCoroutine(waveSummoner.RunAllWaves());
+                Instantiate(coinParticles, collider.gameObject.transform.position, Quaternion.identity);
+                energyBar.Shake();
+                Destroy(collider.gameObject);
             }
         }
 

@@ -3,8 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.VFX;
 
-public class WaveManager : MonoBehaviour
+public class WaveSummoner : MonoBehaviour
 {
+    WaveRegistry waveRegistry;
+    List<WaveData> waves;
+    [HideInInspector] public bool wavesStarted = false;
+    [SerializeField] int currentWave = 0;
+
     float margin = 1.25f;
     float topX;
     float topY;
@@ -32,10 +37,42 @@ public class WaveManager : MonoBehaviour
 
     void Start()
     {
+        waveRegistry = GetComponent<WaveRegistry>();
+        waves = waveRegistry.waves;
+
         topX = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).x;
         topY = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).y;
         bottomX = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).x;
         bottomY = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).y;
+    }
+
+    public void LoadWaveData(WaveData data)
+    {
+        spawnArrows = data.spawnArrows;
+        arrowSpawnTime = data.arrowSpawnTime;
+
+        spawnBombs = data.spawnBombs;
+        bombSpawnTime = data.bombSpawnTime;
+
+        spawnLasers = data.spawnLasers;
+        laserSpawnTime = data.laserSpawnTime;
+    }
+
+    public IEnumerator RunAllWaves()
+    {
+        wavesStarted = true;
+        foreach (WaveData wave in waves)
+        {
+            StartCurrentWave();
+            yield return new WaitForSeconds(waves[currentWave].waveLengthSeconds);
+            currentWave++;
+        }
+        // TODO: win
+    }
+
+    public void StartCurrentWave()
+    {
+        LoadWaveData(waves[currentWave]);
     }
 
     void Update()

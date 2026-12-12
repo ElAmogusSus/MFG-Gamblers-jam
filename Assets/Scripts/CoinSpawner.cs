@@ -13,6 +13,8 @@ public class CoinSpawner : MonoBehaviour
     public int maxCoinsAtOnce;
     private float coinCount;
 
+    WaveSummoner waveSummoner;
+
     private void Awake()
     {
         coinPool = new ObjectPool<Coin>(
@@ -26,10 +28,14 @@ public class CoinSpawner : MonoBehaviour
         );
     }
 
+    private void Start()
+    {
+        waveSummoner = FindObjectOfType<WaveSummoner>();
+    }
     void Update()
     {
         timer += Time.deltaTime;
-        if (coinCount == maxCoinsAtOnce)
+        if (coinCount == maxCoinsAtOnce || !waveSummoner.wavesStarted)
         {
             timer = 0;
         }
