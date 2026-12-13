@@ -28,15 +28,21 @@ public class HTileExtend : MonoBehaviour
 
     private bool swapped;
 
-    private void Start()
+    private void Awake()
     {
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
         collider = GetComponent<BoxCollider2D>();
-        maxFillDistance = Vector2.Distance(Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height)), Camera.main.ScreenToWorldPoint(new Vector3(0, 0)))*2 + margin;
+        CalculateMaxFillDistance();
+    }
+
+    public void CalculateMaxFillDistance()
+    {
+        maxFillDistance = Vector2.Distance(Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height)), Camera.main.ScreenToWorldPoint(new Vector3(0, 0))) * 2 + margin;
     }
 
     private void OnEnable()
     {
+        CalculateMaxFillDistance();
         swapped = false;
 
         waitTimer = 0;
@@ -54,6 +60,8 @@ public class HTileExtend : MonoBehaviour
     private void Update()
     {
         waitTimer += Time.deltaTime;
+        GrowTo(currentLength);
+
         if (waitTimer <= waitTime)
         {
             return;
@@ -64,7 +72,6 @@ public class HTileExtend : MonoBehaviour
         {
             currentLength = (fillTimer / fillTime) * maxFillDistance;
             if (fillTime == 0) currentLength = maxFillDistance;
-            GrowTo(currentLength);
             return;
         }
 
@@ -83,7 +90,6 @@ public class HTileExtend : MonoBehaviour
         {
             currentLength = (1f - (shrinkTimer / shrinkTime)) * maxFillDistance;
             if (shrinkTime == 0) currentLength = 0;
-            GrowTo(currentLength);
         }
     }
 

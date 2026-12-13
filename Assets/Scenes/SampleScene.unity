@@ -1675,7 +1675,7 @@ MonoBehaviour:
   wavesStarted: 0
   wavesEnded: 0
   won: 0
-  currentWave: 27
+  currentWave: 10
   winText: {fileID: 1214313061}
   lightningParticle: {fileID: 7093142954709837507, guid: 418f0773983aa4542a085785603b8ada, type: 3}
   arrowSpawn: {fileID: 8300000, guid: 37369f7cb05cb0b40b3ec761dd3866d9, type: 3}
@@ -1905,12 +1905,19 @@ MonoBehaviour:
     bombAim: 1
     laserSpawnTime: 0
     laserAim: 0
-  - waveLengthSeconds: 5
+  - waveLengthSeconds: 15
     arrowSpawnTime: 0.1
     arrowAim: 1
     bombSpawnTime: 0.1
     bombAim: 1
     laserSpawnTime: 0.2
+    laserAim: 0
+  - waveLengthSeconds: 2
+    arrowSpawnTime: 0
+    arrowAim: 0
+    bombSpawnTime: 0
+    bombAim: 0
+    laserSpawnTime: 0
     laserAim: 0
 --- !u!1 &1139120244
 GameObject:
@@ -2211,7 +2218,6 @@ GameObject:
   - component: {fileID: 1214313062}
   - component: {fileID: 1214313065}
   - component: {fileID: 1214313064}
-  - component: {fileID: 1214313063}
   m_Layer: 5
   m_Name: You Won Text
   m_TagString: Untagged
@@ -2238,21 +2244,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 252}
   m_SizeDelta: {x: 298.0907, y: 67.7498}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1214313063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1214313061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35fbf85229d88d8489eae22c01f9cd9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hiddenAtStart: 0
-  hiddenDuring: 1
-  hiddenAtEnd: 1
 --- !u!114 &1214313064
 MonoBehaviour:
   m_ObjectHideFlags: 0

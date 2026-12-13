@@ -117,9 +117,9 @@ MonoBehaviour:
   direction: {x: 0, y: 0, z: 0}
   margin: 2
   waitTime: 0
-  fillTime: 0.01
+  fillTime: 0.1
   stayTime: 0.75
-  shrinkTime: 0
+  shrinkTime: 0.1
 --- !u!114 &4158506143869356458
 MonoBehaviour:
   m_ObjectHideFlags: 0
