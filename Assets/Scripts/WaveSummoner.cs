@@ -14,10 +14,15 @@ public class WaveSummoner : MonoBehaviour
     [SerializeField] int currentWave = 0;
 
     CursorObject player;
+    public GameObject winText;
+    public GameObject lightningParticle;
 
     public AudioClip arrowSpawn;
     public AudioClip laserSpawn;
     public AudioClip winMusic;
+    private int particlesToSpawn;
+    private float particleSpawnTime;
+    private float particleTimer;
 
     float margin = 1.25f;
     float topX;
@@ -80,6 +85,8 @@ public class WaveSummoner : MonoBehaviour
         }
         wavesEnded = true;
         won = true;
+        particleSpawnTime = 0.2f;
+        winText.SetActive(true);
         SFXManager.instance.Play(winMusic, 1, 1.01f);
     }
 
@@ -99,6 +106,11 @@ public class WaveSummoner : MonoBehaviour
     void Update()
     {
         UpdateTimers();
+        if (won)
+        {
+            TrySpawnLightningParticles();
+            return;
+        }
         if (arrowSpawnTime != 0)
         {
             TrySpawnArrow();
@@ -115,6 +127,7 @@ public class WaveSummoner : MonoBehaviour
 
     void UpdateTimers()
     {
+        if (won) particleTimer += Time.deltaTime;
         if (arrowSpawnTime != 0) arrowTimer += Time.deltaTime; else arrowTimer = 0;
         if (bombSpawnTime != 0) bombTimer += Time.deltaTime; else bombTimer = 0;
         if (laserSpawnTime != 0) laserTimer += Time.deltaTime; else laserTimer = 0;
@@ -160,6 +173,19 @@ public class WaveSummoner : MonoBehaviour
         }
     }
 
+    void TrySpawnLightningParticles()
+    {
+        if (particleTimer > particleSpawnTime)
+        {
+            particlesToSpawn = (int)(particleTimer / particleSpawnTime);
+            particleTimer = 0;
+            for (int i = 0; i < particlesToSpawn; i++)
+            {
+                SpawnParticle();
+            }
+        }
+    }
+
     void SpawnBombCenter()
     {
         Hazard bomb = bombPool.pool.Get().GetComponent<Hazard>();
@@ -168,6 +194,12 @@ public class WaveSummoner : MonoBehaviour
         Vector3 landingPosition = bombAim ? player.transform.position : new Vector3(Random.Range(bottomX + margin / 2, topX - margin / 2), Random.Range(bottomY + margin / 2, topY - margin / 2), 0);
 
         bomb.transform.position = landingPosition;
+    }
+
+    void SpawnParticle()
+    {
+        Vector3 position = new Vector3(Random.Range(bottomX + margin / 2, topX - margin / 2), Random.Range(bottomY + margin / 2, topY - margin / 2), 0);
+        Instantiate(lightningParticle, position, Quaternion.identity);
     }
 
     void SpawnArrowEdge()

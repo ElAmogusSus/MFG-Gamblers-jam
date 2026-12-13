@@ -34,6 +34,10 @@ public class CoinSpawner : MonoBehaviour
     }
     void Update()
     {
+        if (waveSummoner.won)
+        {
+            return;
+        }
         timer += Time.deltaTime;
         if (coinCount == maxCoinsAtOnce || !waveSummoner.wavesStarted)
         {
