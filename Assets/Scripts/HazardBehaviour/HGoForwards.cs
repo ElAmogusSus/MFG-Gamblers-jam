@@ -7,7 +7,7 @@ public class HGoForwards : MonoBehaviour
 {
     public float speed;
     public float startZ;
-    public Vector3 direction;
+    public Vector3 targetPosition;
 
     Rigidbody2D rigidbody2D;
 
@@ -21,16 +21,21 @@ public class HGoForwards : MonoBehaviour
         RestartDirection();
     }
 
+    private void OnDisable()
+    {
+        transform.position = new Vector3(1000, 1000);
+    }
+
     public void RestartDirection()
     {
-        direction = new Vector3(direction.x, direction.y, 0);
+        targetPosition = new Vector3(targetPosition.x, targetPosition.y, 0);
         if (startZ != 0)
         {
             transform.eulerAngles = new Vector3(0, 0, startZ);
         }
         else
         {
-            transform.up = ((transform.position + direction) - transform.position).normalized;
+            transform.up = ((transform.position + targetPosition) - transform.position).normalized;
         }
     }
 

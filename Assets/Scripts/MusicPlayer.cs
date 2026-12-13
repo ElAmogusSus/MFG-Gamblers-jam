@@ -6,8 +6,11 @@ using UnityEngine;
 public class MusicPlayer : MonoBehaviour
 {
     private bool started;
+    private bool ended;
     public float fadeIn;
-    private float timer;
+    public float fadeOut;
+    private float fadeInTimer;
+    private float fadeOutTimer;
 
     AudioSource audioSource;
 
@@ -23,14 +26,26 @@ public class MusicPlayer : MonoBehaviour
     private void Update()
     {
         started = waveSummoner.wavesStarted;
+        ended = waveSummoner.wavesEnded;
+        if (ended)
+        {
+            fadeOutTimer += Time.deltaTime;
+            audioSource.volume = Mathf.Lerp(0.75f, 0, fadeOutTimer / fadeOut);
+            return;
+        }
         if (started)
         {
-            timer += Time.deltaTime;
-            audioSource.volume = Mathf.Lerp(0, 0.8f, timer / fadeIn);
+            fadeInTimer += Time.deltaTime;
+            audioSource.volume = Mathf.Lerp(0, 0.75f, fadeInTimer / fadeIn);
             if (!audioSource.isPlaying)
             {
                 audioSource.Play();
             }
         }
+    }
+
+    public void PlayerDie()
+    {
+        ended = true;
     }
 }

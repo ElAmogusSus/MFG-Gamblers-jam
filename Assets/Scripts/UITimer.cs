@@ -18,7 +18,7 @@ public class UITimer : MonoBehaviour
 
     private void Update()
     {
-        if (waveSummoner.wavesStarted)
+        if (waveSummoner.wavesStarted && !waveSummoner.wavesEnded)
         {
             timer += Time.deltaTime;
         }

@@ -122,6 +122,101 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &161488753
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 161488754}
+  - component: {fileID: 161488757}
+  - component: {fileID: 161488756}
+  - component: {fileID: 161488755}
+  m_Layer: 5
+  m_Name: Restart Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &161488754
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161488753}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1279306076}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 3226.444, y: 1094.9}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &161488755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161488753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35fbf85229d88d8489eae22c01f9cd9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAtStart: 1
+  hiddenDuring: 1
+  hiddenAtEnd: 0
+--- !u!114 &161488756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161488753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.5622641, g: 0.5622641, b: 0.5622641, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 38b787c1f0235dc43a087f869e93cb83, type: 3}
+    m_FontSize: 300
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 300
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: Right click to restart the game
+--- !u!222 &161488757
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161488753}
+  m_CullTransparentMesh: 1
 --- !u!1 &173016092
 GameObject:
   m_ObjectHideFlags: 0
@@ -612,6 +707,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hiddenAtStart: 1
+  hiddenDuring: 0
+  hiddenAtEnd: 0
 --- !u!1 &600141371
 GameObject:
   m_ObjectHideFlags: 0
@@ -660,6 +757,50 @@ MonoBehaviour:
   hazardPrefab: {fileID: 7319751269671909531, guid: 31c38509815061a459cbc900c5e7d269, type: 3}
   defaultCapacity: 10
   maximumCapacity: 50
+--- !u!1 &685856841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 685856842}
+  - component: {fileID: 685856843}
+  m_Layer: 0
+  m_Name: RestartListener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &685856842
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685856841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.86573607, y: -1.3334095, z: 0.032200944}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &685856843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685856841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b0635bc0be90d549acec37ca2485a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &916307570
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,7 +1512,7 @@ GameObject:
   - component: {fileID: 1118041756}
   - component: {fileID: 1118041758}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: Credits
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1451,6 +1592,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hiddenAtStart: 0
+  hiddenDuring: 1
+  hiddenAtEnd: 1
 --- !u!1 &1124897357
 GameObject:
   m_ObjectHideFlags: 0
@@ -1530,9 +1673,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wavesStarted: 0
-  currentWave: 9
+  wavesEnded: 0
+  won: 0
+  currentWave: 15
   arrowSpawn: {fileID: 8300000, guid: 37369f7cb05cb0b40b3ec761dd3866d9, type: 3}
   laserSpawn: {fileID: 8300000, guid: 1d9f03446312ad64da888435d1eb69c5, type: 3}
+  winMusic: {fileID: 8300000, guid: a163ce0e319ecf84595de9043551783b, type: 3}
   arrowPool: {fileID: 296654643}
   arrowSpawnTime: 0
   bombPool: {fileID: 473240483}
@@ -1570,60 +1716,200 @@ MonoBehaviour:
   waves:
   - waveLengthSeconds: 10
     arrowSpawnTime: 0.55
+    arrowAim: 0
     bombSpawnTime: 0
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 20
     arrowSpawnTime: 0.4
+    arrowAim: 0
     bombSpawnTime: 1
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 20
     arrowSpawnTime: 0.2
+    arrowAim: 0
     bombSpawnTime: 0.5
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 20
     arrowSpawnTime: 0
-    bombSpawnTime: 0.1
+    arrowAim: 0
+    bombSpawnTime: 0.075
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 15
     arrowSpawnTime: 0.25
+    arrowAim: 0
     bombSpawnTime: 0.15
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 15
     arrowSpawnTime: 0.1
+    arrowAim: 0
     bombSpawnTime: 0.15
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 3
     arrowSpawnTime: 0.1
+    arrowAim: 0
     bombSpawnTime: 0.15
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 5
     arrowSpawnTime: 0.5
+    arrowAim: 0
     bombSpawnTime: 0
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 5
     arrowSpawnTime: 0.25
+    arrowAim: 0
     bombSpawnTime: 0
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 7.5
     arrowSpawnTime: 0.1
+    arrowAim: 0
     bombSpawnTime: 0
+    bombAim: 0
     laserSpawnTime: 0
+    laserAim: 0
+  - waveLengthSeconds: 3
+    arrowSpawnTime: 0
+    arrowAim: 0
+    bombSpawnTime: 0
+    bombAim: 0
+    laserSpawnTime: 0.2
+    laserAim: 1
+  - waveLengthSeconds: 4.5
+    arrowSpawnTime: 0
+    arrowAim: 0
+    bombSpawnTime: 0
+    bombAim: 0
+    laserSpawnTime: 0.2
+    laserAim: 0
+  - waveLengthSeconds: 15
+    arrowSpawnTime: 0.2
+    arrowAim: 0
+    bombSpawnTime: 0
+    bombAim: 0
+    laserSpawnTime: 0.25
+    laserAim: 0
+  - waveLengthSeconds: 15
+    arrowSpawnTime: 0.2
+    arrowAim: 0
+    bombSpawnTime: 0.15
+    bombAim: 0
+    laserSpawnTime: 0.25
+    laserAim: 0
+  - waveLengthSeconds: 2.5
+    arrowSpawnTime: 0.2
+    arrowAim: 0
+    bombSpawnTime: 0.15
+    bombAim: 0
+    laserSpawnTime: 0.5
+    laserAim: 0
+  - waveLengthSeconds: 2.5
+    arrowSpawnTime: 0.2
+    arrowAim: 0
+    bombSpawnTime: 0.15
+    bombAim: 0
+    laserSpawnTime: 0.75
+    laserAim: 0
+  - waveLengthSeconds: 15
+    arrowSpawnTime: 0.085
+    arrowAim: 0
+    bombSpawnTime: 0.15
+    bombAim: 1
+    laserSpawnTime: 1
+    laserAim: 1
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0
+    arrowAim: 0
+    bombSpawnTime: 0
+    bombAim: 0
+    laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 7.5
     arrowSpawnTime: 0
-    bombSpawnTime: 0
-    laserSpawnTime: 0.2
+    arrowAim: 0
+    bombSpawnTime: 0.05
+    bombAim: 0
+    laserSpawnTime: 0
+    laserAim: 0
+  - waveLengthSeconds: 7.5
+    arrowSpawnTime: 0.15
+    arrowAim: 0
+    bombSpawnTime: 0.05
+    bombAim: 0
+    laserSpawnTime: 0
+    laserAim: 0
   - waveLengthSeconds: 15
-    arrowSpawnTime: 0.3
-    bombSpawnTime: 0
-    laserSpawnTime: 0.25
-  - waveLengthSeconds: 15
+    arrowSpawnTime: 0.1
+    arrowAim: 1
+    bombSpawnTime: 0.05
+    bombAim: 0
+    laserSpawnTime: 0
+    laserAim: 0
+  - waveLengthSeconds: 20
+    arrowSpawnTime: 0.1
+    arrowAim: 1
+    bombSpawnTime: 0.1
+    bombAim: 1
+    laserSpawnTime: 0
+    laserAim: 0
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0.1
+    arrowAim: 1
+    bombSpawnTime: 0.1
+    bombAim: 1
+    laserSpawnTime: 0.5
+    laserAim: 0
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0.1
+    arrowAim: 1
+    bombSpawnTime: 0.1
+    bombAim: 1
+    laserSpawnTime: 0.4
+    laserAim: 0
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0.1
+    arrowAim: 1
+    bombSpawnTime: 0.1
+    bombAim: 1
+    laserSpawnTime: 0.3
+    laserAim: 0
+  - waveLengthSeconds: 5
     arrowSpawnTime: 0
-    bombSpawnTime: 0.25
-    laserSpawnTime: 0.25
-  - waveLengthSeconds: 15
-    arrowSpawnTime: 0.4
-    bombSpawnTime: 0.4
-    laserSpawnTime: 0.25
+    arrowAim: 0
+    bombSpawnTime: 0
+    bombAim: 0
+    laserSpawnTime: 0.1
+    laserAim: 1
+  - waveLengthSeconds: 2
+    arrowSpawnTime: 0
+    arrowAim: 1
+    bombSpawnTime: 0
+    bombAim: 1
+    laserSpawnTime: 0
+    laserAim: 0
+  - waveLengthSeconds: 5
+    arrowSpawnTime: 0.1
+    arrowAim: 1
+    bombSpawnTime: 0.1
+    bombAim: 1
+    laserSpawnTime: 0.2
+    laserAim: 0
 --- !u!1 &1139120244
 GameObject:
   m_ObjectHideFlags: 0
@@ -1911,6 +2197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fadeIn: 1.5
+  fadeOut: 0
 --- !u!1 &1246885894
 GameObject:
   m_ObjectHideFlags: 0
@@ -2044,6 +2331,7 @@ RectTransform:
   - {fileID: 1281102531}
   - {fileID: 558735735}
   - {fileID: 1118041755}
+  - {fileID: 161488754}
   - {fileID: 1880627054}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2220,6 +2508,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hiddenAtStart: 1
+  hiddenDuring: 0
+  hiddenAtEnd: 1
 --- !u!1 &1504727735
 GameObject:
   m_ObjectHideFlags: 0
@@ -2258,9 +2548,11 @@ MonoBehaviour:
   invincibilityTime: 2
   coinParticles: {fileID: 7093142954709837507, guid: 418f0773983aa4542a085785603b8ada, type: 3}
   hurtParticles: {fileID: 7133753284548496885, guid: 3701d22246a1e4b42a93a12f3afd48fd, type: 3}
+  deathParticles: {fileID: 7133753284548496885, guid: 38c27f9d7913be646ba01b6a53c68d81, type: 3}
   batterySquishEffect: {fileID: 5103147542032788010, guid: fa33ff26f8405d04fb468b6a59dd10b8, type: 3}
   energyBar: {fileID: 1281102536}
   hurt: {fileID: 8300000, guid: 57736fe73252ca949bd54b9299c3a2b1, type: 3}
+  die: {fileID: 8300000, guid: b1e88d872f35a32408a802bc8a038096, type: 3}
   pickupBattery: {fileID: 8300000, guid: b0af8a388526ecc4f963b465323f863e, type: 3}
 --- !u!4 &1504727737
 Transform:
@@ -2271,7 +2563,7 @@ Transform:
   m_GameObject: {fileID: 1504727735}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.04102275}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2507,7 +2799,7 @@ GameObject:
   - component: {fileID: 1880627055}
   - component: {fileID: 1880627057}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Pickme Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2642,6 +2934,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hiddenAtStart: 0
+  hiddenDuring: 1
+  hiddenAtEnd: 1
 --- !u!4 &1133337805681421768
 Transform:
   m_ObjectHideFlags: 0
@@ -7608,3 +7902,4 @@ SceneRoots:
   - {fileID: 173016093}
   - {fileID: 1208347976}
   - {fileID: 997635385}
+  - {fileID: 685856842}

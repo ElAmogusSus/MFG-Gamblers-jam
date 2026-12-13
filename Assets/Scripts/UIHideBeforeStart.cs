@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class UIHideBeforeStart : MonoBehaviour
 {
     public bool hiddenAtStart;
+    public bool hiddenDuring;
+    public bool hiddenAtEnd;
 
     WaveSummoner waveSummoner;
 
@@ -26,35 +28,71 @@ public class UIHideBeforeStart : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (waveSummoner.wavesStarted)
+        bool started = waveSummoner.wavesStarted;
+        bool ended = waveSummoner.wavesEnded;
+        bool during = !ended && started;
+
+        if (ended && hiddenAtEnd)
         {
-            foreach (Image image in images)
-            {
-                image.enabled = hiddenAtStart;
-            }
-            foreach (Text text in texts)
-            {
-                text.enabled = hiddenAtStart;
-            }
-            foreach (TMP_Text text in tmpTexts)
-            {
-                text.enabled = hiddenAtStart;
-            }
+            hideEverything();
+            return;
         }
-        else
+        if (ended && !hiddenAtEnd)
         {
-            foreach (Image image in images)
-            {
-                image.enabled = !hiddenAtStart;
-            }
-            foreach (Text text in texts)
-            {
-                text.enabled = !hiddenAtStart;
-            }
-            foreach (TMP_Text text in tmpTexts)
-            {
-                text.enabled = !hiddenAtStart;
-            }
+            ShowEverything();
+            return;
+        }
+        if (during && hiddenDuring)
+        {
+            hideEverything();
+            return;
+        }
+        if (during && !hiddenDuring)
+        {
+            ShowEverything();
+            return;
+        }
+        if (!started && hiddenAtStart)
+        {
+            hideEverything();
+            return;
+        }
+        if (!started && !hiddenAtStart)
+        {
+            ShowEverything();
+            return;
+        }
+    }
+
+    void hideEverything()
+    {
+        foreach (Image image in images)
+        {
+            image.enabled = false;
+        }
+        foreach (Text text in texts)
+        {
+            text.enabled = false;
+        }
+        foreach (TMP_Text text in tmpTexts)
+        {
+            text.enabled = false;
+        }
+    }
+
+    void ShowEverything()
+    {
+        foreach (Image image in images)
+        {
+            image.enabled = true;
+        }
+        foreach (Text text in texts)
+        {
+            text.enabled = true;
+        }
+        foreach (TMP_Text text in tmpTexts)
+        {
+            text.enabled = true;
         }
     }
 }

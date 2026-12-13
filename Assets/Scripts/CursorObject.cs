@@ -22,6 +22,7 @@ public class CursorObject : MonoBehaviour
 
     public GameObject coinParticles;
     public GameObject hurtParticles;
+    public GameObject deathParticles;
 
     WaveSummoner waveSummoner;
     CoinSpawner coinSpawner;
@@ -30,6 +31,7 @@ public class CursorObject : MonoBehaviour
     public Shaker energyBar;
 
     public AudioClip hurt;
+    public AudioClip die;
     public AudioClip pickupBattery;
 
     void Start()
@@ -61,9 +63,17 @@ public class CursorObject : MonoBehaviour
 
     public void UpdateEnergy()
     {
-        energy -= Time.deltaTime * energyConsumptionRate;
+        if (!waveSummoner.won)
+        {
+            energy -= Time.deltaTime * energyConsumptionRate;
+        }
         if (energy < 0)
         {
+            SFXManager.instance.Play(die);
+            waveSummoner.wavesEnded = true;
+            Instantiate(deathParticles, transform.position, Quaternion.identity);
+            waveSummoner.OverrideWaves();
+            Destroy(gameObject);
             // TODO: Game over
         }
     }
@@ -117,7 +127,6 @@ public class CursorObject : MonoBehaviour
                 if (coin != null)
                 {
                     GainEnergy(coin.recoveryAmount);
-
                     Instantiate(coinParticles, coin.gameObject.transform.position, Quaternion.identity);
                     Instantiate(batterySquishEffect, coin.gameObject.transform.position, Quaternion.identity);
                     energyBar.Shake();

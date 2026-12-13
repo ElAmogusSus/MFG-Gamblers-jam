@@ -6,14 +6,9 @@ public class WaveData
 {
     public float waveLengthSeconds;
     public float arrowSpawnTime;
+    public bool arrowAim;
     public float bombSpawnTime;
+    public bool bombAim;
     public float laserSpawnTime;
-
-    public WaveData(float waveLengthSeconds, bool spawnArrows, float arrowSpawnTime, bool spawnBombs, float bombSpawnTime, bool spawnLasers, float laserSpawnTime)
-    {
-        this.waveLengthSeconds = waveLengthSeconds;
-        this.arrowSpawnTime = arrowSpawnTime;
-        this.bombSpawnTime = bombSpawnTime;
-        this.laserSpawnTime = laserSpawnTime;
-    }
+    public bool laserAim;
 }

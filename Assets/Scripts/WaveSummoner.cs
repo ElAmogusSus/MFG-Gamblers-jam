@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VersionControl.Git.ICSharpCode.SharpZipLib.Zip;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -8,10 +9,15 @@ public class WaveSummoner : MonoBehaviour
     WaveRegistry waveRegistry;
     List<WaveData> waves;
     [HideInInspector] public bool wavesStarted = false;
+    [HideInInspector] public bool wavesEnded = false;
+    [HideInInspector] public bool won = false;
     [SerializeField] int currentWave = 0;
+
+    CursorObject player;
 
     public AudioClip arrowSpawn;
     public AudioClip laserSpawn;
+    public AudioClip winMusic;
 
     float margin = 1.25f;
     float topX;
@@ -23,17 +29,20 @@ public class WaveSummoner : MonoBehaviour
     private int arrowsToSpawn;
     public float arrowSpawnTime;
     private float arrowTimer;
+    private bool arrowAim;
 
     public HazardPool bombPool;
     private int bombsToSpawn;
     public float bombSpawnTime;
     private float bombTimer;
+    private bool bombAim;
 
     public HazardPool laserPool;
     public HazardPool wLaserPool;
     private int lasersToSpawn;
     public float laserSpawnTime;
     private float laserTimer;
+    private bool laserAim;
 
     void Start()
     {
@@ -44,27 +53,42 @@ public class WaveSummoner : MonoBehaviour
         topY = Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, Screen.height)).y;
         bottomX = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).x;
         bottomY = Camera.main.ScreenToWorldPoint(new Vector2(0, 0)).y;
+
+        player = FindObjectOfType<CursorObject>();
     }
 
     public void LoadWaveData(WaveData data)
     {
         arrowSpawnTime = data.arrowSpawnTime;
-
+        arrowAim = data.arrowAim;
         bombSpawnTime = data.bombSpawnTime;
-
+        bombAim = data.bombAim;
         laserSpawnTime = data.laserSpawnTime;
+        laserAim = data.laserAim;
     }
+   
 
     public IEnumerator RunAllWaves()
     {
         wavesStarted = true;
-        foreach (WaveData wave in waves)
+        for (int i = currentWave; i < waves.Count; i++)
         {
+            WaveData wave = waves[i];
             StartCurrentWave();
             yield return new WaitForSeconds(waves[currentWave].waveLengthSeconds);
             currentWave++;
         }
-        // TODO: win
+        wavesEnded = true;
+        won = true;
+        SFXManager.instance.Play(winMusic, 1, 1.01f);
+    }
+
+    public void OverrideWaves()
+    {
+        StopCoroutine(RunAllWaves());
+        arrowSpawnTime = 0;
+        bombSpawnTime = 0;
+        laserSpawnTime = 0;
     }
 
     public void StartCurrentWave()
@@ -141,20 +165,22 @@ public class WaveSummoner : MonoBehaviour
         Hazard bomb = bombPool.pool.Get().GetComponent<Hazard>();
         HExplosive bombBehaviour = bomb.GetComponent<HExplosive>();
 
-        bomb.transform.position = new Vector3(Random.Range(bottomX + margin, topX - margin), Random.Range(bottomY + margin/2, topY - margin/2), 0);
+        Vector3 landingPosition = bombAim ? player.transform.position : new Vector3(Random.Range(bottomX + margin / 2, topX - margin / 2), Random.Range(bottomY + margin / 2, topY - margin / 2), 0);
+
+        bomb.transform.position = landingPosition;
     }
 
     void SpawnArrowEdge()
     {
         Hazard arrow = arrowPool.pool.Get().GetComponent<Hazard>();
         HGoForwards arrowBehaviour = arrow.GetComponent<HGoForwards>();
-        arrowBehaviour.direction = Vector3.zero;
+        arrowBehaviour.targetPosition = Vector3.zero;
         arrowBehaviour.startZ = 0;
 
         float x = 0;
         float y = 0;
 
-        Vector3 direction = Vector3.zero;
+        Vector3 randomDirection = Vector3.zero;
         float steepness = 0.5f;
 
         int randomEdge = Random.Range(0, 4);
@@ -164,27 +190,28 @@ public class WaveSummoner : MonoBehaviour
             case 0:
                 x = Random.Range(bottomX + margin, topX - margin);
                 y = topY + margin;
-                direction = new Vector3(Random.Range(-steepness, steepness), -1, 0);
+                randomDirection = new Vector3(Random.Range(-steepness, steepness), -1, 0);
                 break;
             case 1:
                 x = bottomX - margin;
                 y = Random.Range(bottomY + margin, topY - margin);
-                direction = new Vector3(1, Random.Range(-steepness, steepness), 0);
+                randomDirection = new Vector3(1, Random.Range(-steepness, steepness), 0);
                 break;
             case 2:
                 x = topX + margin;
                 y = Random.Range(bottomY + margin, topY - margin);
-                direction = new Vector3(-1, Random.Range(-steepness, steepness), 0);
+                randomDirection = new Vector3(-1, Random.Range(-steepness, steepness), 0);
                 break;
             case 3:
                 x = Random.Range(bottomX + margin, topX - margin);
                 y = bottomY - margin;
-                direction = new Vector3(Random.Range(-steepness, steepness), 1, 0);
+                randomDirection = new Vector3(Random.Range(-steepness, steepness), 1, 0);
                 break;
         }
-        arrow.transform.position = new Vector3(x, y, 0);
-        arrowBehaviour.direction = direction;
-        arrowBehaviour.RestartDirection(); // OnEnable triggers before randomizing values (i think?) TODO: check that out
+        Vector3 randomPoint = new Vector3(x, y, 0);
+        arrow.transform.position = randomPoint;
+        arrowBehaviour.targetPosition = arrowAim ? (player.transform.position - randomPoint): randomDirection;
+        arrowBehaviour.RestartDirection(); // OnEnable triggers before randomizing values (i think?), so I must put this here to redo that TODO: check that out
     }
 
     void SpawnLaserEdge()
@@ -232,8 +259,8 @@ public class WaveSummoner : MonoBehaviour
 
         laserBehaviour.origin = randomizedPoint;
         warner.origin = randomizedPoint;
-        laserBehaviour.direction = direction;
-        warner.direction = direction;
+        laserBehaviour.direction = laserAim ? (player.transform.position - randomizedPoint) : direction;
+        warner.direction = laserAim ? (player.transform.position - randomizedPoint) : direction;
 
         laserBehaviour.waitTime = warner.stayTime;
     }
