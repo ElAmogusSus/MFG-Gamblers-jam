@@ -26,7 +26,7 @@ public class MusicPlayer : MonoBehaviour
         if (started)
         {
             timer += Time.deltaTime;
-            audioSource.volume = Mathf.Lerp(0, 1, timer / fadeIn);
+            audioSource.volume = Mathf.Lerp(0, 0.8f, timer / fadeIn);
             if (!audioSource.isPlaying)
             {
                 audioSource.Play();

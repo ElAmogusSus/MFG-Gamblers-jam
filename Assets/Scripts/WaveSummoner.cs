@@ -105,7 +105,7 @@ public class WaveSummoner : MonoBehaviour
             for (int i = 0; i < arrowsToSpawn; i++)
             {
                 SpawnArrowEdge();
-                SFXManager.instance.Play(arrowSpawn, 0.25f);
+                SFXManager.instance.Play(arrowSpawn, 0.55f);
             }
         }
     }
@@ -131,7 +131,7 @@ public class WaveSummoner : MonoBehaviour
             for (int i = 0; i < lasersToSpawn; i++)
             {
                 SpawnLaserEdge();
-                SFXManager.instance.Play(laserSpawn, 0.15f);
+                SFXManager.instance.Play(laserSpawn, 0.35f);
             }
         }
     }
