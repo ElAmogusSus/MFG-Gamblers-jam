@@ -60,12 +60,13 @@ public class HTileExtend : MonoBehaviour
     private void Update()
     {
         waitTimer += Time.deltaTime;
-        GrowTo(currentLength);
 
         if (waitTimer <= waitTime)
         {
             return;
         }
+
+        GrowTo(currentLength);
 
         fillTimer += Time.deltaTime;
         if (fillTimer <= fillTime)
