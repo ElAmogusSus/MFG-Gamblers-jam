@@ -1675,7 +1675,7 @@ MonoBehaviour:
   wavesStarted: 0
   wavesEnded: 0
   won: 0
-  currentWave: 10
+  currentWave: 0
   winText: {fileID: 1214313061}
   lightningParticle: {fileID: 7093142954709837507, guid: 418f0773983aa4542a085785603b8ada, type: 3}
   arrowSpawn: {fileID: 8300000, guid: 37369f7cb05cb0b40b3ec761dd3866d9, type: 3}
