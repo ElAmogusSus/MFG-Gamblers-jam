@@ -2,13 +2,14 @@ Repository for my MFG Gambler's jam submission, Cursor Rush! (https://itch.io/ja
 
 # Credits
 Programming and Art - ZiKeng54
-## Sound and music from free sources:
-Explosion/gunshot sound effect by Angel Chacón
-Punch sound effect by Universfield
-Blowgun, bomb timer, and battery pickup sound effect by freesound_community
-Laser sound effect by hotpin7
 
-Main music track by Ville Nousiainen
-Victory and defeat music by Sebastian F. (@fraynvgm).
+**Sound and music from free sources:**
+- Explosion/gunshot sound effect by Angel Chacón
+- Punch sound effect by Universfield
+- Blowgun, bomb timer, and battery pickup sound effect by freesound_community
+- Laser sound effect by hotpin7
 
-Font used is Comic Sans
+- Main music track by Ville Nousiainen
+- Victory and defeat music by Sebastian F. (@fraynvgm).
+
+**Font used is Comic Sans**
