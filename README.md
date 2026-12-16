@@ -1,7 +1,8 @@
 Repository for my MFG Gambler's jam submission, Cursor Rush! (https://itch.io/jam/the-mfg-gamblers-jam/rate/5538914)
-Credits
+
+# Credits
 Programming and Art - ZiKeng54
-Sound and music from free sources:
+## Sound and music from free sources:
 Explosion/gunshot sound effect by Angel Chacón
 Punch sound effect by Universfield
 Blowgun, bomb timer, and battery pickup sound effect by freesound_community
